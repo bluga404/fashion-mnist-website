@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNIST Classifier</title>
+
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+
+    <div class="container">
+    <h2>MNIST Image Classifier</h2>
+
+    <div class="content">
+            <div class="left-side">
+                <form action="/predict" method="post" enctype="multipart/form-data">
+                    <div class="img-area" id="img-area">
+                        <p id="upload-text">Click here to select an image to classify!</p>
+                        <input id="file" type="file" name="file" accept="image/*" required hidden>
+                    </div>
+
+                    <button class="btn" type="submit">Predict</button>
+                </form>
+            </div>
+
+            <div class="right-side">
+                {% if uploaded_image %}
+                <div class="image-preview">
+                    <h4>Your Image:</h4>
+                    <img src="data:image/png;base64,{{ uploaded_image }}" alt="Uploaded image">
+                </div>
+                {% endif %}
+
+                {% if result %}
+                <div class="result-box">
+                    <h4>Prediction Result</h4>
+                    <p>This is a {{ result }}</p>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const fileInput = document.getElementById("file");
+    const imgArea = document.getElementById("img-area");
+    const uploadText = document.getElementById("upload-text");
+
+    imgArea.addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", () => {
+        const file = fileInput.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            imgArea.classList.add("active");
+            imgArea.style.backgroundImage = `url(${reader.result})`;
+
+            uploadText.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+    });
+</script>
+
+</body>
+</html>
